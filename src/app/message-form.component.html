@@ -1,0 +1,12 @@
+<form (ngSubmit)="onSubmit()" class="message-form">
+  <div class="input-wrapper">
+    <input type="text" [ngModel]="text()" (ngModelChange)="text.set($event)" name="text" placeholder="Escribe tu mensaje..." class="message-input" required>
+    @if (message()) {
+      <small class="editing-label">Estas editando: "{{ message()?.text }}"</small>
+    }
+  </div>
+  <button type="submit" class="btn btn-save" [disabled]="text() === ''">Guardar</button>
+  @if (message()) {
+    <button type="button" (click)="onCancel()" class="btn btn-cancel">Cancelar</button>
+  }
+</form>

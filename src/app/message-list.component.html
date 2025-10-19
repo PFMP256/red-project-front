@@ -1,0 +1,11 @@
+<div class="message-list-container">
+  @for (message of messages(); track message.id) {
+    <div class="message-item">
+      <p class="message-text">{{ message.text }}</p>
+      <div class="message-actions">
+        <button (click)="onEdit(message)" class="btn btn-edit">Editar</button>
+        <button (click)="onDelete(message)" class="btn btn-delete" [disabled]="selectedMessage()?.id === message.id">Eliminar</button>
+      </div>
+    </div>
+  }
+</div>
